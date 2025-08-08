@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+primary - #1F1E24
+secondary - #6556CD
+
+*/
+::-webkit-scrollbar{
+    width: 5px;
+    height:7px;
+}
+
+::-webkit-scrollbar-thumb{
+    background-color: black;
+    border-radius: 10px;
+    animation-duration: 300;
+}
+::-webkit-scrollbar-thumb:hover{
+    background-color:  #6556CD;
+    border-radius: 10px;
+    animation-duration: 300;
+}
