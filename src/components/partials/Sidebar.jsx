@@ -1,72 +1,63 @@
 import React from "react";
-
 import { Link } from "react-router-dom";
 
 const Sidebar = () => {
+  const navLinks = [
+    {
+      section: "New Feeds",
+      links: [
+        { icon: "ri-fire-fill", label: "Trending", to: "#" },
+        { icon: "ri-bard-fill", label: "Popular", to: "#" },
+        { icon: "ri-movie-2-fill", label: "Movies", to: "#" },
+        { icon: "ri-tv-line", label: "TV Shows", to: "#" },
+        { icon: "ri-team-fill", label: "People", to: "#" },
+      ],
+    },
+    {
+      section: "Website Information",
+      links: [
+        { icon: "ri-information-2-fill", label: "About", to: "#" },
+        { icon: "ri-phone-fill", label: "Contact", to: "#" },
+      ],
+    },
+  ];
 
- 
   return (
-    <div className="w-[20%] h-full   border-r border-zinc-200 p-5">
-      <div className="">
-        <h1 className="text-xl text-white font-serif ">
-          <i className="ri-tv-fill mr-1 text-[#6556CD]"></i>
-          <span className="">SCSDB.</span>
+    <aside className="w-[20%] min-h-screen bg-zinc-900 border-r border-zinc-800 p-5 hidden md:block">
+      {/* Logo */}
+      <div className="mb-6">
+        <h1 className="text-2xl text-white font-bold font-serif flex items-center">
+          <i className="ri-tv-fill mr-2 text-[#6556CD] text-3xl" />
+          <span>SCSDB</span>
         </h1>
       </div>
-      <nav className="flex flex-col text-zinc-400  mt-4">
-        <h1 className="text-white text-[13px] font-semibold mb-2">New Feeds</h1>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-[#6556CD] hover:bg-opacity-40 p-4  duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i className="ri-fire-fill mr-2 "></i>Trending
-        </Link>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-opacity-40 hover:bg-[#6556CD] p-4  duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i className="ri-bard-fill mr-2"></i>Popular
-        </Link>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-opacity-40 hover:bg-[#6556CD] p-4  duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i class="ri-movie-2-ai-fill mr-2"></i>Movies
-        </Link>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-opacity-40 hover:bg-[#6556CD] p-4  duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i class="ri-tv-line mr-2"></i>Tv Shows
-        </Link>
-        <Link
-          className="text-xs text-zinc-400 font-sans  hover:bg-opacity-40 hover:bg-[#6556CD] p-4 duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i class="ri-team-fill mr-2"></i>People
-        </Link>
-      </nav>
 
-      <hr className="border-none h-[1px] bg-zinc-400 my-2" />
+      {/* Navigation Sections */}
+      {navLinks.map((section, idx) => (
+        <div key={idx} className="mb-6">
+          <h2 className="text-white text-xs font-semibold uppercase tracking-wide mb-2">
+            {section.section}
+          </h2>
+          <div className="flex flex-col gap-1">
+            {section.links.map((link, index) => (
+              <Link
+                key={index}
+                to={link.to}
+                className="flex items-center gap-2 text-sm text-zinc-400 py-2 px-3 rounded-lg hover:bg-[#6556CD] hover:bg-opacity-30 hover:text-white transition-colors duration-200"
+              >
+                <i className={`${link.icon} text-base`} />
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      ))}
 
-      <nav className="flex flex-col text-zinc-400  mt-4">
-        <h1 className="text-white text-[13px] font-semibold mb-2">
-          Website Information
-        </h1>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-[#6556CD] p-4 hover:bg-opacity-40 duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i className="ri-information-2-fill mr-2"></i>About
-        </Link>
-        <Link
-          className="text-xs text-zinc-400 font-sans hover:bg-[#6556CD] hover:bg-opacity-40  p-4  duration-300 hover:text-white rounded-lg"
-          to="#"
-        >
-          <i class="ri-phone-fill mr-2"></i>Contact
-        </Link>
-      </nav>
-    </div>
+      {/* Footer (optional) */}
+      <div className="mt-auto text-xs text-zinc-500 text-center">
+        © {new Date().getFullYear()} SCSDB. All rights reserved.
+      </div>
+    </aside>
   );
 };
 

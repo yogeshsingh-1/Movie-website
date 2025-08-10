@@ -22,3 +22,49 @@ secondary - #6556CD
     border-radius: 10px;
     animation-duration: 300;
 }
+
+.custom-select-wrapper {
+  position: relative;
+  width: 180px;
+  
+}
+
+.custom-select {
+    padding:4px;;
+  width: 100%;
+  height: 1x; /* Minimum height */
+  padding: 0 8px; /* Top-bottom padding removed */
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  /* background-color:#dadada; */
+  /* color: #333; */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  /* line-height: 5vh; Text vertically center */
+}
+
+.custom-select:hover {
+  border-color: #888;
+}
+
+.custom-select:focus {
+  outline: none;
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 3px rgba(74,144,226,0.3);
+}
+
+/* Arrow styling */
+.custom-select-wrapper::after {
+  content: "▼";
+  font-size: 14px;
+  /* color: #666; */
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
